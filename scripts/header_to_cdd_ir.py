@@ -43,7 +43,7 @@ def bootstrap_clang_module():
 
 
 bootstrap_clang_module()
-from clang.cindex import (  # noqa: E402
+from clang.cindex import (
     Config,
     CursorKind,
     Diagnostic,
@@ -265,8 +265,7 @@ def clean_doc(raw_comment):
             s = s[3:]
         elif s.startswith("/*"):
             s = s[2:]
-        if s.endswith("*/"):
-            s = s[:-2]
+        s = s.removesuffix("*/")
         s = s.lstrip("*").strip()
         if s:
             lines.append(s)
@@ -352,7 +351,7 @@ def map_clang_type(ctype, known_structs, known_enums):
         TypeKind.BOOL: KIND_BOOL,
         TypeKind.CHAR_S: KIND_INT8,
         TypeKind.SCHAR: KIND_INT8,
-        TypeKind.CHAR_U: KIND_UINT8,
+        TypeKind.CHAR_U: KIND_INT8,
         TypeKind.UCHAR: KIND_UINT8,
         TypeKind.SHORT: KIND_INT16,
         TypeKind.USHORT: KIND_UINT16,

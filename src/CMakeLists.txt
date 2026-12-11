@@ -34,8 +34,12 @@ target_include_directories(fortran_serde_c
     $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
   PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}
-    ${FORTRAN_SERDE_CDD_SRC_ROOT}/include
-    ${FORTRAN_SERDE_CDD_SRC_ROOT}/src
+)
+target_include_directories(fortran_serde_c SYSTEM PRIVATE
+  ${FORTRAN_SERDE_CDD_SRC_ROOT}/include
+  ${FORTRAN_SERDE_CDD_SRC_ROOT}/src
+  $<TARGET_PROPERTY:c_cdd,INTERFACE_INCLUDE_DIRECTORIES>
+  $<TARGET_PROPERTY:c-orm,INTERFACE_INCLUDE_DIRECTORIES>
 )
 
 if(FORTRAN_SERDE_HAS_CFI_HEADER AND FORTRAN_SERDE_CFI_INCLUDE_DIR)
@@ -64,3 +68,11 @@ target_compile_options(fortran_serde_c PRIVATE ${FORTRAN_SERDE_C_STRICT_OPTIONS}
 target_link_libraries(fortran_serde_c
   PRIVATE c_cdd c-orm fortran_serde_instrumentation
 )
+if(FORTRAN_SERDE_HAS_CFI_HEADER)
+  if(CMAKE_Fortran_IMPLICIT_LINK_DIRECTORIES)
+    target_link_directories(fortran_serde_c PUBLIC ${CMAKE_Fortran_IMPLICIT_LINK_DIRECTORIES})
+  endif()
+  if(CMAKE_Fortran_IMPLICIT_LINK_LIBRARIES)
+    target_link_libraries(fortran_serde_c PRIVATE ${CMAKE_Fortran_IMPLICIT_LINK_LIBRARIES})
+  endif()
+endif()

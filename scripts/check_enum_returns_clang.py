@@ -45,7 +45,7 @@ def bootstrap_clang_module():
 
 
 bootstrap_clang_module()
-from clang.cindex import (  # noqa: E402
+from clang.cindex import (
     Config,
     CursorKind,
     Diagnostic,
@@ -218,8 +218,7 @@ def resolve_std_header_args(idx, base_args):
                 multiarch_dirs.append(ma)
 
     for res_dir in candidate_resource_dirs():
-        inc_dir = os.path.join(res_dir, "include")
-        trial = base_args + [f"-resource-dir={res_dir}", "-isystem", inc_dir]
+        trial = base_args + [f"-resource-dir={res_dir}"]
         if can_parse_std_headers(idx, trial):
             return trial
         for ma_dir in multiarch_dirs:
@@ -248,14 +247,27 @@ def collect_clang_args(idx):
     ]
     for sub in (
         "../c-orm/include",
+        "../../c-orm/include",
         "../cdd-c/include",
+        "../../cdd-c/include",
         "../cdd-c/src",
+        "../../cdd-c/src",
         "../cdd-c/src/mocks",
+        "../../cdd-c/src/mocks",
+        "../cdd-c/build/include",
+        "../../cdd-c/build/include",
+        "../cdd-c/build/src",
+        "../../cdd-c/build/src",
         "../c-str-span/c_str_span",
+        "../../c-str-span/c_str_span",
         "../c-str-span/build/c_str_span",
+        "../../c-str-span/build/c_str_span",
         "../c89stringutils/c89stringutils",
+        "../../c89stringutils/c89stringutils",
         "../c89stringutils/build",
+        "../../c89stringutils/build",
         "../c-fs/include",
+        "../../c-fs/include",
         "build/_deps/c_orm-src/include",
         "build/_deps/c_orm-build/include",
         "build/_deps/cdd_c-src/include",
